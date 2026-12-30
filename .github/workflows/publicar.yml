@@ -18,10 +18,15 @@ jobs:
       name: github-pages
       url: ${{ steps.pagina.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - run: mkdir _site && cp index.html .nojekyll _site/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v7
+      - run: mkdir _site && cp index.html _site/
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          name: pagina-${{ github.run_attempt }}
+      # o GitHub leva alguns segundos para enxergar o pacote enviado
+      - run: sleep 15
       - id: pagina
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: pagina-${{ github.run_attempt }}

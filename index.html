@@ -1370,6 +1370,7 @@ function tip(){const t=document.body.classList.contains('touch'),J=t?'Pular':'es
  /* nas lutas não há ordens no alto da tela: só como subir de volta à arena e, no primeiro mini chefão, o que fazer com um chefão atordoado, uma vez cada */
  if(B)return P.y>10&&!B.lava?o('arn','Segure contra a parede da arena para escalar de volta!',P.x<380?'r':'l'):null;
  if(luta())return L.n==3&&L.M&&L.M.st=='cansado'?o('can',`Ele cansou: agora os golpes tiram a vida inteira. ${wpn()?`Use ${bX('Atacar')}`:'Pule em cima'}.`,wpn()?'x':'j'):null;
+ if(P.gr&&(q=acao()))return q;/* sentar, viajar, loja e ferreiro vêm antes de qualquer dica: no toque, este aviso é o único botão */
  {const g=L.signs.find(g=>n(g.x,60,-250)&&abs(g.y-P.y)<60&&P.x-g.x<(g.s===L.signs.at(-1).s?110:250));if(g&&!P.climb){const w=g.s(),v=PLK.find(q=>w.includes(q[0])),k='pl'+(w.startsWith('Escolha')?'Y':v?v[1]:L.n+'_'+L.signs.indexOf(g));if(q=o(k,g.s()))return q}}
  if(P.climb)return o('esc',`Escalando! Continue segurando para a ${P.f>0?'direita':'esquerda'} até o topo.`,P.f>0?'r':'l');
  if(canCl()&&L.vines.some(v=>n(v.x,190)&&P.y>v.y1+20&&P.y<v.y2+30)&&(q=o('par','Parede com plantas: segure para a direita contra ela e o calango sobe.','r')))return q;
